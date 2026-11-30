@@ -44,6 +44,8 @@ CREATE TABLE rental_agents (
     agent_id INT NOT NULL AUTO_INCREMENT,
     full_name VARCHAR(150) NOT NULL,
     phone VARCHAR(30),
+    monthly_quota DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    status ENUM('Active', 'Inactive') NOT NULL DEFAULT 'Active',
     PRIMARY KEY (agent_id)
 );
 
@@ -160,13 +162,13 @@ INSERT INTO customers (
 USE ccinfom_rental_db;
 
 INSERT INTO rental_agents (
-    full_name, phone
+    full_name, phone, monthly_quota, status
 ) VALUES
-('Juan Dela Cruz', '09171234567'),
-('Ana Reyes', '09181234567'),
-('Mark Santos', '09191234567'),
-('Carlo Bautista', '09321234567'),
-('Jessa Navarro', '09331234567');
+('Juan Dela Cruz', '09171234567', 500000.00, 'Active'),
+('Ana Reyes', '09181234567', 450000.00, 'Active'),
+('Mark Santos', '09191234567', 600000.00, 'Active'),
+('Carlo Bautista', '09321234567', 400000.00, 'Active'),
+('Jessa Navarro', '09331234567', 550000.00, 'Active');
 
 -- [PATRICIA NAUI] Paste rental_records INSERT statements here
 USE ccinfom_rental_db;
