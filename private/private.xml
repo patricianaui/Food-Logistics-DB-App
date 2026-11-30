@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/util/DBConnection.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/model/Customer.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/dao/CustomerDAO.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/controller/CustomerServlet.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/web/customer.jsp</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/model/CustomerRentalReport.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/controller/CustomerReportServlet.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/web/customer_report.jsp</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/model/RentalAgent.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/dao/RentalAgentDAO.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/dao/RentalRecordDAO.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/controller/RentalAgentServlet.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/web/rental_agents.jsp</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/web/rental_agent_form.jsp</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/model/RentalAgentReport.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/src/java/controller/RentalAgentReportServlet.java</file>
+            <file>file:/C:/Users/ajoaq/OneDrive/Documents/2NDTERM1/CCINFOM/Food-Logistics-DB-App-main/web/rental_agent_report.jsp</file>
+        </group>
+    </open-files>
+</project-private>
