@@ -28,9 +28,24 @@ CREATE TABLE vehicles (
 );
 
 -- [AJ BAKING] Paste customers CREATE TABLE statements here
-
+CREATE TABLE customers (
+    customer_id BIGINT NOT NULL AUTO_INCREMENT,
+    business_name VARCHAR(150) NOT NULL,
+    company_type VARCHAR(50) NOT NULL,
+    representative_first_name VARCHAR(100) NOT NULL,
+    representative_last_name VARCHAR(100) NOT NULL,
+    representative_contact_no VARCHAR(30) NOT NULL,
+    registration_date DATE NOT NULL,
+    PRIMARY KEY (customer_id)
+);
 
 -- [NO MEMBER YET] Paste rental_agents CREATE TABLE statements here
+CREATE TABLE rental_agents (
+    agent_id INT NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(150) NOT NULL,
+    phone VARCHAR(30),
+    PRIMARY KEY (agent_id)
+);
 
 -- ============================================================================
 -- ZONE 3: CHILD / TRANSACTION TABLES (CONTAIN FOREIGN KEYS)
@@ -118,7 +133,26 @@ INSERT INTO vehicles (
 
 
 -- [AJ BAKING] Paste customers INSERT statements here
-
+INSERT INTO customers (
+    business_name, company_type,
+    representative_first_name, representative_last_name,
+    representative_contact_no, registration_date
+) VALUES
+('Bella Italia Restaurant', 'Restaurant', 'Maria', 'Santos', '09171234567', '2026-01-15'),
+('Grill House', 'Restaurant', 'Juan', 'Reyes', '09181234567', '2026-02-10'),
+('Sunrise Cafe', 'Restaurant', 'Ana', 'Cruz', '09191234567', '2026-03-05'),
+('Fresh Mart Grocery', 'Grocery', 'Pedro', 'Garcia', '09201234567', '2026-01-20'),
+('Daily Goods Market', 'Grocery', 'Sofia', 'Lopez', '09211234567', '2026-02-18'),
+('Green Basket Grocery', 'Grocery', 'Carlo', 'Mendoza', '09221234567', '2026-04-12'),
+('Food Fiesta Catering', 'Catering', 'Lea', 'Torres', '09231234567', '2026-01-25'),
+('Golden Plate Catering', 'Catering', 'Miguel', 'Flores', '09241234567', '2026-03-22'),
+('Party Feast Catering', 'Catering', 'Nicole', 'Dela Cruz', '09251234567', '2026-05-08'),
+('Metro Food Services', 'Restaurant', 'Daniel', 'Lim', '09261234567', '2026-06-10'),
+('Prime Grocery Hub', 'Grocery', 'Rachel', 'Tan', '09271234567', '2026-06-15'),
+('Savory Catering Co.', 'Catering', 'Kevin', 'Chua', '09281234567', '2026-06-20'),
+('Urban Eats Restaurant', 'Restaurant', 'Grace', 'Wong', '09291234567', '2026-06-25'),
+('Fresh Harvest Market', 'Grocery', 'Patrick', 'Yu', '09301234567', '2026-07-01'),
+('Grand Feast Catering', 'Catering', 'Michelle', 'Lee', '09311234567', '2026-07-05');
 
 -- [PATRICIA NAUI] Paste rental_records INSERT statements here
 USE ccinfom_rental_db;
@@ -184,3 +218,11 @@ INSERT INTO rental_records (
 (3, 9375820416, 3, '2027-01-01', '2027-12-31', 'MONTHLY', 420000.00, 5040000.00);
 
 -- [NO MEMBER YET] Paste rental_agents INSERT INTO statements here
+INSERT INTO rental_agents (
+    full_name, phone
+) VALUES
+('Juan Dela Cruz', '09171234567'),
+('Ana Reyes', '09181234567'),
+('Mark Santos', '09191234567'),
+('Carlo Bautista', '09321234567'),
+('Jessa Navarro', '09331234567');
