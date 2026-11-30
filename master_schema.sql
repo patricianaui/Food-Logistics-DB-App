@@ -133,6 +133,8 @@ INSERT INTO vehicles (
 
 
 -- [AJ BAKING] Paste customers INSERT statements here
+USE ccinfom_rental_db;
+
 INSERT INTO customers (
     business_name, company_type,
     representative_first_name, representative_last_name,
@@ -218,6 +220,8 @@ INSERT INTO rental_records (
 (3, 9375820416, 3, '2027-01-01', '2027-12-31', 'MONTHLY', 420000.00, 5040000.00);
 
 -- [NO MEMBER YET] Paste rental_agents INSERT INTO statements here
+USE ccinfom_rental_db;
+
 INSERT INTO rental_agents (
     full_name, phone
 ) VALUES
