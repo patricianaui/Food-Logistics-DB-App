@@ -156,6 +156,18 @@ INSERT INTO customers (
 ('Fresh Harvest Market', 'Grocery', 'Patrick', 'Yu', '09301234567', '2026-07-01'),
 ('Grand Feast Catering', 'Catering', 'Michelle', 'Lee', '09311234567', '2026-07-05');
 
+-- [NO MEMBER YET] Paste rental_agents INSERT INTO statements here
+USE ccinfom_rental_db;
+
+INSERT INTO rental_agents (
+    full_name, phone
+) VALUES
+('Juan Dela Cruz', '09171234567'),
+('Ana Reyes', '09181234567'),
+('Mark Santos', '09191234567'),
+('Carlo Bautista', '09321234567'),
+('Jessa Navarro', '09331234567');
+
 -- [PATRICIA NAUI] Paste rental_records INSERT statements here
 USE ccinfom_rental_db;
 
@@ -218,15 +230,3 @@ INSERT INTO rental_records (
 (15, 1837465920, 4, '2026-12-20', '2027-01-04', 'DAILY', 3450.00, 51750.00),
 (1, 4291837465, 1, '2027-01-01', '2027-06-30', 'MONTHLY', 98000.00, 588000.00),
 (3, 9375820416, 3, '2027-01-01', '2027-12-31', 'MONTHLY', 420000.00, 5040000.00);
-
--- [NO MEMBER YET] Paste rental_agents INSERT INTO statements here
-USE ccinfom_rental_db;
-
-INSERT INTO rental_agents (
-    full_name, phone
-) VALUES
-('Juan Dela Cruz', '09171234567'),
-('Ana Reyes', '09181234567'),
-('Mark Santos', '09191234567'),
-('Carlo Bautista', '09321234567'),
-('Jessa Navarro', '09331234567');
