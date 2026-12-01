@@ -93,7 +93,7 @@ public class RentalRecordServlet extends HttpServlet {
         }
 
         // Send all data to the JSP page to display
-        request.getRequestDispatcher("rental_records.jsp").forward(request, response);
+        request.getRequestDispatcher("rental_record.jsp").forward(request, response);
     }
 
     // Handles Add and Update form submissions
