@@ -120,6 +120,9 @@
     <a class="back-link" href="CustomerServlet">
         Back to Customers
     </a>
+    <a href="index.jsp" class="btn">
+        Return to Main Menu
+    </a>
 
     <h1>Monthly Customer Rental & Revenue Report</h1>
 
