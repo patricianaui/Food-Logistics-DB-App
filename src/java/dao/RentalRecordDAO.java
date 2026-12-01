@@ -12,22 +12,21 @@ import util.DBConnection;
 public class RentalRecordDAO {
 
     // Base SELECT query joining parent tables for readable names and calculating lease duration
-    // NOTE: Verify column names (business_name, make, first_name, last_name) match your tables
     private static final String BASE_SELECT =
         "SELECT r.rental_id, r.customer_id, r.vehicle_id, r.agent_id, " +
         "r.lease_start_date, r.lease_end_date, r.rate_type, r.agreed_rate, r.total_contract_value, " +
         "DATEDIFF(r.lease_end_date, r.lease_start_date) AS lease_duration, " +
         "c.business_name AS customer_name, " +
-        "v.make AS vehicle_name, " +
-        "CONCAT(a.first_name, ' ', a.last_name) AS agent_name " +
-        "FROM rental_record r " +
+        "CONCAT(v.make, ' ', v.model) AS vehicle_name, " +
+        "a.full_name AS agent_name " +
+        "FROM rental_records r " +
         "LEFT JOIN customers c ON r.customer_id = c.customer_id " +
         "LEFT JOIN vehicles v ON r.vehicle_id = v.vehicle_id " +
-        "LEFT JOIN agents a ON r.agent_id = a.agent_id ";
+        "LEFT JOIN rental_agents a ON r.agent_id = a.agent_id ";
 
     // 1. CREATE: Insert a new rental record
     public boolean addRentalRecord(RentalRecord record) throws SQLException, ClassNotFoundException {
-        String sql = "INSERT INTO rental_record " +
+        String sql = "INSERT INTO rental_records " +
                      "(customer_id, vehicle_id, agent_id, lease_start_date, lease_end_date, " +
                      "rate_type, agreed_rate, total_contract_value) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -83,7 +82,7 @@ public class RentalRecordDAO {
 
     // 4. UPDATE: Save changes to an existing rental record
     public boolean updateRentalRecord(RentalRecord record) throws SQLException, ClassNotFoundException {
-        String sql = "UPDATE rental_record SET " +
+        String sql = "UPDATE rental_records SET " +
                      "customer_id = ?, vehicle_id = ?, agent_id = ?, " +
                      "lease_start_date = ?, lease_end_date = ?, " +
                      "rate_type = ?, agreed_rate = ?, total_contract_value = ? " +
@@ -108,7 +107,7 @@ public class RentalRecordDAO {
 
     // 5. DELETE: Remove a rental record by ID
     public boolean deleteRentalRecord(long rentalId) throws SQLException, ClassNotFoundException {
-        String sql = "DELETE FROM rental_record WHERE rental_id = ?";
+        String sql = "DELETE FROM rental_records WHERE rental_id = ?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -221,7 +220,7 @@ public class RentalRecordDAO {
     // Returns list of [vehicle_id, label, daily_rate, monthly_rate]
     public List<String[]> getVehicleOptions() throws SQLException, ClassNotFoundException {
         List<String[]> options = new ArrayList<>();
-        String sql = "SELECT vehicle_id, make, category, daily_rate, monthly_rate, status " +
+        String sql = "SELECT vehicle_id, make, model, category, daily_rate, monthly_rate, status " +
                      "FROM vehicles ORDER BY make";
 
         try (Connection conn = DBConnection.getConnection();
@@ -229,7 +228,8 @@ public class RentalRecordDAO {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                String label = rs.getString("make") + " - " + rs.getString("category")
+                String label = rs.getString("make") + " " + rs.getString("model")
+                             + " - " + rs.getString("category")
                              + " (" + rs.getString("status") + ")";
                 options.add(new String[]{
                     String.valueOf(rs.getLong("vehicle_id")),
@@ -245,17 +245,16 @@ public class RentalRecordDAO {
     // Returns list of [agent_id, full_name]
     public List<String[]> getAgentOptions() throws SQLException, ClassNotFoundException {
         List<String[]> options = new ArrayList<>();
-        String sql = "SELECT agent_id, first_name, last_name FROM agents ORDER BY last_name";
+        String sql = "SELECT agent_id, full_name FROM rental_agents ORDER BY full_name";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                String fullName = rs.getString("first_name") + " " + rs.getString("last_name");
                 options.add(new String[]{
                     String.valueOf(rs.getLong("agent_id")),
-                    fullName
+                    rs.getString("full_name")
                 });
             }
         }
