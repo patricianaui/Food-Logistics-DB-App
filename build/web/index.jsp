@@ -88,9 +88,9 @@
         </div>
 
         <div class="menu-box">
-            <h3>Rental Agent Records (No Member Yet)</h3>
+            <h3>Rental Agent Records</h3>
             <p>Manage rental consultants, monthly quotas, and agent statuses.</p>
-            <a href="AgentServlet" class="btn">Open Agent Module</a>
+            <a href="RentalAgentServlet" class="btn">Open Agent Module</a>
         </div>
 
         <div class="menu-box">
@@ -110,13 +110,13 @@
         <div class="menu-box">
             <h3>Monthly Customer Rental &amp; Revenue Report (AJ Baking)</h3>
             <p>View monthly rental totals and revenue grouped by business name and company type.</p>
-            <a href="CustomerRevenueReportServlet" class="btn btn-report">View Report</a>
+            <a href="CustomerReportServlet" class="btn btn-report">View Report</a>
         </div>
 
         <div class="menu-box">
-            <h3>Annual Rental Agent Performance Report (No Member Yet)</h3>
+            <h3>Annual Rental Agent Performance Report</h3>
             <p>View annual rentals handled, revenue generated, and monthly quota achievement.</p>
-            <a href="AgentPerformanceReportServlet" class="btn btn-report">View Report</a>
+            <a href="RentalAgentReportServlet" class="btn btn-report">View Report</a>
         </div>
 
         <div class="menu-box">

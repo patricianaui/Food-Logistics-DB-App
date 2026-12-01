@@ -242,62 +242,68 @@ public class RentalAgentDAO {
     
     
     public List<RentalAgentReport> getAnnualAgentReport(int year) {
+    List<RentalAgentReport> reports = new ArrayList<>();
 
-        List<RentalAgentReport> reports = new ArrayList<>();
+    String sql =
+        "SELECT a.agent_id, a.full_name, " +
+        "COALESCE(stats.annual_transactions, 0) AS annual_transactions, " +
+        "COALESCE(stats.annual_revenue, 0) AS annual_revenue, " +
+        "COALESCE(stats.average_rental_duration, 0) AS average_rental_duration, " +
+        "COALESCE(quota_stats.months_achieved, 0) AS months_achieved " +
+        "FROM rental_agents a " +
+        "LEFT JOIN ( " +
+        "    SELECT agent_id, " +
+        "           COUNT(rental_id) AS annual_transactions, " +
+        "           SUM(total_contract_value) AS annual_revenue, " +
+        "           AVG(DATEDIFF(lease_end_date, lease_start_date)) AS average_rental_duration " +
+        "    FROM rental_records " +
+        "    WHERE YEAR(lease_start_date) = ? " +
+        "    GROUP BY agent_id " +
+        ") stats ON a.agent_id = stats.agent_id " +
+        "LEFT JOIN ( " +
+        "    SELECT m.agent_id, COUNT(*) AS months_achieved " +
+        "    FROM ( " +
+        "        SELECT agent_id, MONTH(lease_start_date) AS rental_month, " +
+        "               SUM(total_contract_value) AS monthly_revenue " +
+        "        FROM rental_records " +
+        "        WHERE YEAR(lease_start_date) = ? " +
+        "        GROUP BY agent_id, MONTH(lease_start_date) " +
+        "    ) m " +
+        "    INNER JOIN rental_agents ag ON m.agent_id = ag.agent_id " +
+        "    WHERE m.monthly_revenue >= ag.monthly_quota " +
+        "    GROUP BY m.agent_id " +
+        ") quota_stats ON a.agent_id = quota_stats.agent_id " +
+        "ORDER BY annual_revenue DESC, a.full_name ASC";
 
-        String sql =
-            "SELECT a.agent_id, a.full_name, " +
-            "COUNT(r.rental_id) AS annual_transactions, " +
-            "COALESCE(SUM(r.total_contract_value), 0) AS annual_revenue, " +
-            "COALESCE(AVG(DATEDIFF(r.lease_end_date, r.lease_start_date)), 0) AS average_rental_duration, " +
-            "(SELECT COUNT(*) FROM (" +
-            "   SELECT MONTH(r2.lease_start_date) AS rental_month, " +
-            "          SUM(r2.total_contract_value) AS monthly_revenue " +
-            "   FROM rental_records r2 " +
-            "   WHERE r2.agent_id = a.agent_id " +
-            "   AND YEAR(r2.lease_start_date) = ? " +
-            "   GROUP BY MONTH(r2.lease_start_date) " +
-            "   HAVING SUM(r2.total_contract_value) >= a.monthly_quota " +
-            ") AS achieved_months) AS months_achieved " +
-            "FROM rental_agents a " +
-            "LEFT JOIN rental_records r ON a.agent_id = r.agent_id " +
-            "AND YEAR(r.lease_start_date) = ? " +
-            "GROUP BY a.agent_id, a.full_name " +
-            "ORDER BY a.full_name";
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, year);
+        ps.setInt(2, year);
 
-            ps.setInt(1, year);
-            ps.setInt(2, year);
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                RentalAgentReport report = new RentalAgentReport();
 
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    RentalAgentReport report = new RentalAgentReport();
+                report.setAgent_id(rs.getInt("agent_id"));
+                report.setFull_name(rs.getString("full_name"));
+                report.setAnnual_transactions(rs.getInt("annual_transactions"));
+                report.setAnnual_revenue(rs.getDouble("annual_revenue"));
+                report.setAverage_rental_duration(rs.getDouble("average_rental_duration"));
 
-                    report.setAgent_id(rs.getInt("agent_id"));
-                    report.setFull_name(rs.getString("full_name"));
-                    report.setAnnual_transactions(rs.getInt("annual_transactions"));
-                    report.setAnnual_revenue(rs.getDouble("annual_revenue"));
-                    report.setAverage_rental_duration(
-                        rs.getDouble("average_rental_duration")
-                    );
+                int monthsAchieved = rs.getInt("months_achieved");
+                report.setMonths_achieved(monthsAchieved);
+                report.setQuota_achievement_percentage((monthsAchieved / 12.0) * 100.0);
 
-                    int monthsAchieved = rs.getInt("months_achieved");
-                    report.setMonths_achieved(monthsAchieved);
-                    report.setQuota_achievement_percentage(
-                        (monthsAchieved / 12.0) * 100
-                    );
-
-                    reports.add(report);
-                }
+                reports.add(report);
             }
-
-        } catch (SQLException | ClassNotFoundException e) {
-            e.printStackTrace();
         }
 
-        return reports;
+    } catch (SQLException | ClassNotFoundException e) {
+        e.printStackTrace();
+    }
+
+    return reports;
     }
 
 }

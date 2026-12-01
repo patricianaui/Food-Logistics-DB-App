@@ -1,5 +1,6 @@
 package dao;
 
+import model.CustomerRentalReport;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -246,6 +247,44 @@ public class CustomerDAO {
         c.set_registration_date(rs.getString("registration_date"));
 
         return c;
+    }
+    
+    public List<CustomerRentalReport> getMonthlyRentalReport(int month, int year) {
+    List<CustomerRentalReport> reportList = new ArrayList<>();
+
+    String sql = "SELECT c.customer_id, c.business_name, c.company_type, " +
+                 "COUNT(r.rental_id) AS total_rentals, " +
+                 "COALESCE(SUM(r.total_contract_value), 0) AS total_revenue " +
+                 "FROM customers c " +
+                 "INNER JOIN rental_records r ON c.customer_id = r.customer_id " +
+                 "WHERE MONTH(r.lease_start_date) = ? " +
+                 "AND YEAR(r.lease_start_date) = ? " +
+                 "GROUP BY c.customer_id, c.business_name, c.company_type " +
+                 "ORDER BY c.company_type ASC, total_revenue DESC, c.business_name ASC";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, month);
+        ps.setInt(2, year);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                CustomerRentalReport row = new CustomerRentalReport(
+                    rs.getLong("customer_id"),
+                    rs.getString("business_name"),
+                    rs.getString("company_type"),
+                    rs.getInt("total_rentals"),
+                    rs.getDouble("total_revenue")
+                );
+                reportList.add(row);
+            }
+        }
+    } catch (SQLException | ClassNotFoundException e) {
+        e.printStackTrace();
+    }
+
+    return reportList;
     }
 }
 
