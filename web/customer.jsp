@@ -42,6 +42,10 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <a href="index.jsp">
+        Return to Main Menu
+    </a>
+
     <title>Customer Management</title>
 
     <style>
