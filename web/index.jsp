@@ -76,13 +76,13 @@
         <h2>Records Management Modules</h2>
 
         <div class="menu-box">
-            <h3>Vehicle Records (Patricia Naui)</h3>
+            <h3>Vehicle Records</h3>
             <p>Manage refrigerated vans and trucks, load limits, rental rates, and availability.</p>
             <a href="VehicleServlet" class="btn">Open Vehicle Module</a>
         </div>
 
         <div class="menu-box">
-            <h3>Customer Records (AJ Baking)</h3>
+            <h3>Customer Records</h3>
             <p>Manage B2B restaurant and grocery clients and company representatives.</p>
             <a href="CustomerServlet" class="btn">Open Customer Module</a>
         </div>
@@ -94,7 +94,7 @@
         </div>
 
         <div class="menu-box">
-            <h3>Rental Records (CJ Tan)</h3>
+            <h3>Rental Records</h3>
             <p>Create and manage rental transactions and filter by duration, customer, or rate.</p>
             <a href="RentalRecordServlet" class="btn">Open Rental Module</a>
         </div>
@@ -102,13 +102,13 @@
         <h2>Reports</h2>
 
         <div class="menu-box">
-            <h3>Long-Term Fleet Lease &amp; MRR Report (Patricia Naui)</h3>
+            <h3>Long-Term Fleet Lease &amp; MRR Report</h3>
             <p>View active leases by vehicle category, average duration, and monthly recurring revenue.</p>
             <a href="FleetReportServlet" class="btn btn-report">View Report</a>
         </div>
 
         <div class="menu-box">
-            <h3>Monthly Customer Rental &amp; Revenue Report (AJ Baking)</h3>
+            <h3>Monthly Customer Rental &amp; Revenue Report</h3>
             <p>View monthly rental totals and revenue grouped by business name and company type.</p>
             <a href="CustomerReportServlet" class="btn btn-report">View Report</a>
         </div>
@@ -120,7 +120,7 @@
         </div>
 
         <div class="menu-box">
-            <h3>Rental Lease &amp; Vehicle Record Report (CJ Tan)</h3>
+            <h3>Rental Lease &amp; Vehicle Record Report</h3>
             <p>View detailed lease logs alongside the complete vehicle fleet manifest.</p>
             <a href="LeaseReportServlet" class="btn btn-report">View Report</a>
         </div>

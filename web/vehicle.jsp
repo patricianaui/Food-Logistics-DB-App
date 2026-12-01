@@ -157,7 +157,7 @@
 <body>
 
     <div class="header">
-        <h1>Vehicle Records Management (Patricia Naui)</h1>
+        <h1>Vehicle Records Management</h1>
         <a href="index.jsp">&larr; Back to Main Menu</a>
     </div>
 

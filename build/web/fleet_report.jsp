@@ -191,7 +191,7 @@
 <body>
 
     <div class="header">
-        <h1>Long-Term Fleet Lease &amp; MRR Report (Patricia Naui)</h1>
+        <h1>Long-Term Fleet Lease &amp; MRR Report</h1>
         <a href="index.jsp" class="no-print">&larr; Back to Main Menu</a>
     </div>
 

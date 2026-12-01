@@ -3,7 +3,6 @@
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="model.RentalAgentReport" %>
-
 <%
     Integer selectedYearObj = (Integer) request.getAttribute("selectedYear");
     int selectedYear = (selectedYearObj != null) ? selectedYearObj : 2026;
@@ -34,12 +33,11 @@
     double overallAvgDuration = (activeAgentsCount > 0)
         ? (totalDurationSum / activeAgentsCount) : 0.0;
 %>
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Annual Rental Agent Performance Report</title>
+    <title>Annual Rental Agent Performance Report - CCINFOM</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -49,125 +47,145 @@
             color: #333;
         }
         .header {
-            background-color: #1b4f72;
+            background-color: #117864;
             color: white;
-            padding: 20px;
-            text-align: center;
+            padding: 18px 25px;
+            text-align: left;
         }
         .header h1 {
             margin: 0 0 6px 0;
+            font-size: 22px;
         }
-        .header p {
-            margin: 0;
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 25px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-        }
-        .nav-links {
-            margin-bottom: 20px;
-        }
-        .nav-links a {
-            color: #2874a6;
+        .header-links a {
+            color: #d1f2eb;
             text-decoration: none;
-            margin-right: 18px;
             font-size: 14px;
-            font-weight: bold;
+            margin-right: 18px;
         }
-        .nav-links a:hover {
+        .header-links a:hover {
             text-decoration: underline;
         }
-        .filter-bar {
-            background-color: #f8f9fa;
-            padding: 15px;
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 25px auto;
+        }
+        .toolbar {
+            margin-bottom: 15px;
+        }
+        .box {
+            background: white;
+            border: 1px solid #ddd;
             border-radius: 6px;
-            border: 1px solid #e1e4e8;
+            padding: 20px;
             margin-bottom: 20px;
-            text-align: center;
         }
-        .filter-bar label {
+        .box h2 {
+            margin-top: 0;
+            color: #117864;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .filter-form label {
             font-weight: bold;
-            margin-right: 8px;
+            font-size: 14px;
         }
-        .filter-bar select, .filter-bar button {
-            padding: 8px 12px;
+        .filter-form select {
+            padding: 6px 10px;
             font-size: 14px;
             border-radius: 4px;
             border: 1px solid #ccc;
         }
-        .filter-bar button {
-            background-color: #117864;
+        .btn {
+            padding: 7px 14px;
+            background-color: #2874a6;
             color: white;
             border: none;
+            border-radius: 4px;
             cursor: pointer;
-            margin-left: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            display: inline-block;
         }
-        .filter-bar button:hover {
+        .btn:hover {
+            background-color: #1b4f72;
+        }
+        .btn-green {
+            background-color: #117864;
+        }
+        .btn-green:hover {
             background-color: #0e6251;
         }
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+        .btn-gray {
+            background-color: #7f8c8d;
         }
-        .kpi-card {
-            background-color: #f8f9fa;
-            border-left: 4px solid #1b4f72;
-            padding: 14px 16px;
-            border-radius: 4px;
+        .btn-gray:hover {
+            background-color: #626567;
         }
-        .kpi-card span {
-            display: block;
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+        }
+        .summary-table td {
+            border: 1px solid #d5dbdb;
+            background-color: #f8f9f9;
+            padding: 12px 15px;
+            width: 25%;
+        }
+        .summary-label {
             font-size: 12px;
             color: #666;
             text-transform: uppercase;
-            margin-bottom: 5px;
+            display: block;
+            margin-bottom: 4px;
         }
-        .kpi-card strong {
+        .summary-value {
             font-size: 20px;
+            font-weight: bold;
             color: #1b4f72;
         }
-        table {
-            border-collapse: collapse;
+        table.data-table {
             width: 100%;
-            margin-top: 10px;
+            border-collapse: collapse;
+            font-size: 13px;
         }
-        th, td {
+        table.data-table th, table.data-table td {
             border: 1px solid #ddd;
-            padding: 11px 12px;
+            padding: 9px 10px;
             text-align: center;
-            font-size: 14px;
         }
-        th {
-            background-color: #1b4f72;
+        table.data-table th {
+            background-color: #117864;
             color: white;
         }
-        td.text-left {
+        table.data-table th.text-left, table.data-table td.text-left {
             text-align: left;
         }
-        td.text-right {
+        table.data-table th.text-right, table.data-table td.text-right {
             text-align: right;
         }
-        tr:nth-child(even) {
-            background-color: #f9fbfd;
+        table.data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
         }
-        .total-row {
+        table.data-table tr.total-row {
             font-weight: bold;
-            background-color: #eaecee !important;
+            background-color: #e8f6f3;
+            color: #0e6251;
         }
         .badge {
             padding: 4px 8px;
             border-radius: 4px;
             font-size: 12px;
             font-weight: bold;
+            display: inline-block;
         }
         .badge-high {
             background-color: #d4efdf;
@@ -185,103 +203,124 @@
 </head>
 <body>
 
-<div class="header">
-    <h1>Annual Rental Agent Performance Report</h1>
-    <p>Yearly Rentals Handled, Contract Revenue Generated, and Monthly Quota Achievement</p>
-</div>
-
-<div class="container">
-
-    <div class="nav-links">
-        <a href="index.jsp">&larr; Main Menu</a>
-        <a href="RentalAgentServlet">Manage Rental Agents</a>
+    <div class="header">
+        <h1>Annual Rental Agent Performance Report</h1>
+        <div class="header-links">
+            <a href="index.jsp">&larr; Back to Main Menu</a>
+        </div>
     </div>
 
-    <form class="filter-bar" action="RentalAgentReportServlet" method="GET">
-        <label for="year">Report Year:</label>
-        <select name="year" id="year">
-            <% for (int y = 2025; y <= 2028; y++) { %>
-                <option value="<%= y %>" <%= (y == selectedYear) ? "selected" : "" %>>
-                    <%= y %>
-                </option>
-            <% } %>
-        </select>
-        <button type="submit">Generate Report</button>
-    </form>
+    <div class="container">
 
-    <% if (reports != null && !reports.isEmpty()) { %>
-
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <span>Total Annual Rentals (<%= selectedYear %>)</span>
-                <strong><%= totalTransactions %></strong>
-            </div>
-            <div class="kpi-card">
-                <span>Total Annual Revenue</span>
-                <strong><%= currency.format(totalRevenue) %></strong>
-            </div>
-            <div class="kpi-card">
-                <span>Avg. Lease Duration (Active Agents)</span>
-                <strong><%= String.format("%.1f", overallAvgDuration) %> days</strong>
-            </div>
-            <div class="kpi-card">
-                <span>Total Quota-Hit Agent-Months</span>
-                <strong><%= totalMonthsAchieved %> / <%= reports.size() * 12 %></strong>
-            </div>
+        <div class="toolbar">
+            <button type="button" class="btn" onclick="window.print()">Print / Save as PDF</button>
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Agent ID</th>
-                    <th class="text-left">Agent Name</th>
-                    <th>Annual Transactions</th>
-                    <th class="text-right">Annual Revenue</th>
-                    <th>Avg. Rental Duration (Days)</th>
-                    <th>Months Achieved</th>
-                    <th>Quota Achievement (%)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <%
-                    for (RentalAgentReport report : reports) {
-                        double pct = report.getQuota_achievement_percentage();
-                        String badgeClass = (pct >= 50.0) ? "badge-high"
-                                          : (pct > 0.0)   ? "badge-mid"
-                                                          : "badge-low";
-                %>
-                <tr>
-                    <td><%= report.getAgent_id() %></td>
-                    <td class="text-left"><%= report.getFull_name() %></td>
-                    <td><%= report.getAnnual_transactions() %></td>
-                    <td class="text-right"><%= currency.format(report.getAnnual_revenue()) %></td>
-                    <td><%= String.format("%.1f", report.getAverage_rental_duration()) %></td>
-                    <td><%= report.getMonths_achieved() %> / 12</td>
-                    <td>
-                        <span class="badge <%= badgeClass %>">
-                            <%= String.format("%.2f", pct) %>%
-                        </span>
-                    </td>
-                </tr>
-                <% } %>
-                <tr class="total-row">
-                    <td colspan="2" class="text-left">Fleet Sales Team Total (<%= selectedYear %>)</td>
-                    <td><%= totalTransactions %></td>
-                    <td class="text-right"><%= currency.format(totalRevenue) %></td>
-                    <td><%= String.format("%.1f", overallAvgDuration) %></td>
-                    <td><%= totalMonthsAchieved %> / <%= reports.size() * 12 %></td>
-                    <td>
-                        <%= String.format("%.2f", (totalMonthsAchieved / (reports.size() * 12.0)) * 100.0) %>%
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <!-- ============================================================== -->
+        <!-- SECTION 1: REPORT YEAR FILTER                                  -->
+        <!-- ============================================================== -->
+        <div class="box">
+            <h2>Filter by Report Year</h2>
 
-    <% } else { %>
-        <p>No rental agent records found for <%= selectedYear %>. Make sure <code>master_schema.sql</code> has been executed in MySQL Workbench.</p>
-    <% } %>
+            <form class="filter-form" action="RentalAgentReportServlet" method="GET">
+                <label for="year">Report Year:</label>
+                <select name="year" id="year">
+                    <% for (int y = 2025; y <= 2028; y++) { %>
+                        <option value="<%= y %>" <%= (y == selectedYear) ? "selected" : "" %>>
+                            <%= y %>
+                        </option>
+                    <% } %>
+                </select>
+                <button type="submit" class="btn btn-green">Generate Report</button>
+                <a href="RentalAgentReportServlet" class="btn btn-gray">Reset / Current Year</a>
+            </form>
+        </div>
 
-</div>
+        <!-- ============================================================== -->
+        <!-- SECTION 2: KPI SUMMARY & AGENT PERFORMANCE TABLE               -->
+        <!-- ============================================================== -->
+        <div class="box">
+            <h2>Annual Agent Performance Summary (<%= selectedYear %>)</h2>
+
+            <% if (reports != null && !reports.isEmpty()) { %>
+
+                <table class="summary-table">
+                    <tr>
+                        <td>
+                            <span class="summary-label">Total Annual Rentals (<%= selectedYear %>)</span>
+                            <span class="summary-value"><%= totalTransactions %></span>
+                        </td>
+                        <td>
+                            <span class="summary-label">Total Annual Revenue</span>
+                            <span class="summary-value"><%= currency.format(totalRevenue) %></span>
+                        </td>
+                        <td>
+                            <span class="summary-label">Avg. Lease Duration (Active)</span>
+                            <span class="summary-value"><%= String.format("%.1f", overallAvgDuration) %> days</span>
+                        </td>
+                        <td>
+                            <span class="summary-label">Total Quota-Hit Agent-Months</span>
+                            <span class="summary-value"><%= totalMonthsAchieved %> / <%= reports.size() * 12 %></span>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Agent ID</th>
+                            <th class="text-left">Agent Name</th>
+                            <th>Annual Transactions</th>
+                            <th class="text-right">Annual Revenue</th>
+                            <th>Avg. Rental Duration (Days)</th>
+                            <th>Months Achieved</th>
+                            <th>Quota Achievement (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <%
+                            for (RentalAgentReport report : reports) {
+                                double pct = report.getQuota_achievement_percentage();
+                                String badgeClass = (pct >= 50.0) ? "badge-high"
+                                                  : (pct > 0.0)   ? "badge-mid"
+                                                                  : "badge-low";
+                        %>
+                        <tr>
+                            <td><%= report.getAgent_id() %></td>
+                            <td class="text-left"><%= report.getFull_name() %></td>
+                            <td><%= report.getAnnual_transactions() %></td>
+                            <td class="text-right"><%= currency.format(report.getAnnual_revenue()) %></td>
+                            <td><%= String.format("%.1f", report.getAverage_rental_duration()) %></td>
+                            <td><%= report.getMonths_achieved() %> / 12</td>
+                            <td>
+                                <span class="badge <%= badgeClass %>">
+                                    <%= String.format("%.2f", pct) %>%
+                                </span>
+                            </td>
+                        </tr>
+                        <% } %>
+                        <tr class="total-row">
+                            <td colspan="2" class="text-left">Fleet Sales Team Total (<%= selectedYear %>)</td>
+                            <td><%= totalTransactions %></td>
+                            <td class="text-right"><%= currency.format(totalRevenue) %></td>
+                            <td><%= String.format("%.1f", overallAvgDuration) %></td>
+                            <td><%= totalMonthsAchieved %> / <%= reports.size() * 12 %></td>
+                            <td>
+                                <%= String.format("%.2f", (totalMonthsAchieved / (reports.size() * 12.0)) * 100.0) %>%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            <% } else { %>
+                <p style="text-align: center; color: #666; padding: 15px 0;">
+                    No rental agent records found for <strong><%= selectedYear %></strong>.
+                    Make sure <code>master_schema.sql</code> has been executed in MySQL Workbench.
+                </p>
+            <% } %>
+        </div>
+
+    </div>
 
 </body>
 </html>

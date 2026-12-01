@@ -140,7 +140,7 @@
 <body>
 
     <div class="header">
-        <h1>Report 4: Rental Lease &amp; Vehicle Record Report (CJ Tan)</h1>
+        <h1>Report 4: Rental Lease &amp; Vehicle Record Report</h1>
         <a href="index.jsp">&larr; Back to Main Menu</a>
     </div>
 
